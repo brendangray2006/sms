@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #121212; color: white; }
+    a { background: #8ab4f8; color: #202124; padding: 24px 36px; text-decoration: none; border-radius: 16px; font-size: 22px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <a id="btn" href="#">📱 Open in Google Messages</a>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const phone = params.get('phone') || '';
+    const body = params.get('body') || '';
+    const smsUrl = 'sms:' + phone + '?body=' + encodeURIComponent(body);
+    document.getElementById('btn').href = smsUrl;
+    window.location.href = smsUrl; // Tries to auto-open Messages immediately
+  </script>
+</body>
+</html>
